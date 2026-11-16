@@ -1,6 +1,15 @@
 \name{NEWS}
 \title{News for Package \pkg{agricolae}}
 
+\section{Changes in version 1-3.8 (Nov 12, 2026)}{
+  \itemize{
+    \item checking CRAN incoming feasibility ... [2s/4s] NOTE.
+    \item Improvements to the `design.bib` function. The parameters `balance` and `r.max` 
+    have been added, allowing for better design planning without relying on any external packages. 
+    See documentation.
+    }
+}
+
 \section{Changes in version 1-3.7 (Oct 22, 2023)}{
   \itemize{
     \item CRAN checks (status ERROR). Changes in AMMI plot function, only biplot is considered.

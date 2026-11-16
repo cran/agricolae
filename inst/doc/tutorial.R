@@ -27,7 +27,7 @@ library(agricolae)
 
 
 ###################################################
-### code chunk number 5: tutorial.Rnw:75-79
+### code chunk number 5: tutorial.Rnw:74-78
 ###################################################
 detach(package:agricolae) # detach package agricole
 library(agricolae) # Load the package to the memory
@@ -36,13 +36,13 @@ designs[substr(designs,1,6)=="design"]
 
 
 ###################################################
-### code chunk number 6: tutorial.Rnw:88-89
+### code chunk number 6: tutorial.Rnw:87-88
 ###################################################
 library(agricolae) # Load the package to the memory: 
 
 
 ###################################################
-### code chunk number 7: tutorial.Rnw:103-106
+### code chunk number 7: tutorial.Rnw:102-105
 ###################################################
 A<-as.data.frame(data(package="agricolae")$results[,3:4])
 A[,2]<-paste(substr(A[,2],1,35),"..",sep=".")
@@ -50,7 +50,7 @@ head(A)
 
 
 ###################################################
-### code chunk number 8: tutorial.Rnw:117-120
+### code chunk number 8: tutorial.Rnw:116-119
 ###################################################
 weight<-c( 68, 53, 69.5, 55, 71, 63, 76.5, 65.5, 69, 75, 76, 57, 70.5, 71.5, 56, 81.5,
            69, 59, 67.5, 61, 68, 59.5, 56.5, 73, 61, 72.5, 71.5, 59.5, 74.5, 63)
@@ -73,13 +73,13 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 10: tutorial.Rnw:144-145
+### code chunk number 10: tutorial.Rnw:143-144
 ###################################################
 stat.freq(h1)
 
 
 ###################################################
-### code chunk number 11: tutorial.Rnw:164-165
+### code chunk number 11: tutorial.Rnw:163-164
 ###################################################
 print(summary(h1),row.names=FALSE)
 
@@ -123,13 +123,13 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 15: tutorial.Rnw:222-223
+### code chunk number 15: tutorial.Rnw:223-224
 ###################################################
 print(summary(h5),row.names=FALSE)
 
 
 ###################################################
-### code chunk number 16: tutorial.Rnw:267-273
+### code chunk number 16: tutorial.Rnw:268-274
 ###################################################
 str(design.crd)
 trt <- c("A", "B", "C")
@@ -140,7 +140,7 @@ head(book1)
 
 
 ###################################################
-### code chunk number 17: tutorial.Rnw:282-290
+### code chunk number 17: tutorial.Rnw:283-291
 ###################################################
 str(design.rcbd)
 trt <- c("A", "B", "C","D","E")
@@ -153,7 +153,7 @@ print(matrix(book2[,1],byrow = TRUE, ncol = 5))
 
 
 ###################################################
-### code chunk number 18: tutorial.Rnw:296-300
+### code chunk number 18: tutorial.Rnw:297-301
 ###################################################
 str(design.lsd)
 trt <- c("A", "B", "C", "D")
@@ -162,14 +162,14 @@ print(outdesign$sketch)
 
 
 ###################################################
-### code chunk number 19: tutorial.Rnw:304-306
+### code chunk number 19: tutorial.Rnw:305-307
 ###################################################
 book <- zigzag(outdesign)
 print(matrix(book[,1],byrow = TRUE, ncol = 4))
 
 
 ###################################################
-### code chunk number 20: tutorial.Rnw:314-319
+### code chunk number 20: tutorial.Rnw:315-320
 ###################################################
 str(design.graeco)
 trt1 <- c("A", "B", "C", "D")
@@ -179,14 +179,14 @@ print(outdesign$sketch)
 
 
 ###################################################
-### code chunk number 21: tutorial.Rnw:324-326
+### code chunk number 21: tutorial.Rnw:325-327
 ###################################################
 book <- zigzag(outdesign)
 print(matrix(book[,1],byrow = TRUE, ncol = 4))
 
 
 ###################################################
-### code chunk number 22: tutorial.Rnw:333-341
+### code chunk number 22: tutorial.Rnw:334-342
 ###################################################
 str(design.youden)
 varieties<-c("perricholi","yungay","maria bonita","tomasa")
@@ -199,39 +199,53 @@ print(matrix(as.numeric(book[,1]),byrow = TRUE, ncol = r))
 
 
 ###################################################
-### code chunk number 23: tutorial.Rnw:346-348
+### code chunk number 23: tutorial.Rnw:347-349
 ###################################################
 book <- zigzag(outdesign)
 print(matrix(as.numeric(book[,1]),byrow = TRUE, ncol = r))
 
 
 ###################################################
-### code chunk number 24: tutorial.Rnw:356-363
+### code chunk number 24: tutorial.Rnw:364-365
 ###################################################
 str(design.bib)
+
+
+###################################################
+### code chunk number 25: tutorial.Rnw:370-376
+###################################################
 trt <- c("A", "B", "C", "D", "E" )
 k <- 4
 outdesign <- design.bib(trt,k, seed=543, serie=2)
 book5 <- outdesign$book
-outdesign$statistics
-outdesign$parameters
+stat <- outdesign$statistics
+parameters <- outdesign$parameters
 
 
 ###################################################
-### code chunk number 25: tutorial.Rnw:368-369
+### code chunk number 26: tutorial.Rnw:381-382
 ###################################################
 outdesign$sketch
 
 
 ###################################################
-### code chunk number 26: tutorial.Rnw:375-377
+### code chunk number 27: tutorial.Rnw:388-390
 ###################################################
 book <- zigzag(outdesign)
 matrix(book[,1],byrow = TRUE, ncol = 4)
 
 
 ###################################################
-### code chunk number 27: tutorial.Rnw:384-390
+### code chunk number 28: tutorial.Rnw:395-399
+###################################################
+trt<-1:10
+k<-5
+plan <- design.bib(trt,k, r.max=10, balance="exact",seed=1544377741)
+plan$sketch
+
+
+###################################################
+### code chunk number 29: tutorial.Rnw:431-437
 ###################################################
 str(design.cyclic)
 trt <- c("A", "B", "C", "D", "E", "F" )
@@ -242,7 +256,7 @@ outdesign$sketch[[2]]
 
 
 ###################################################
-### code chunk number 28: tutorial.Rnw:396-400
+### code chunk number 30: tutorial.Rnw:443-447
 ###################################################
 book <- zigzag(outdesign)
 array(book$plots,c(3,6,2))->X
@@ -251,13 +265,13 @@ t(X[,,2])
 
 
 ###################################################
-### code chunk number 29: tutorial.Rnw:406-407
+### code chunk number 31: tutorial.Rnw:453-454
 ###################################################
 str(design.lattice)
 
 
 ###################################################
-### code chunk number 30: tutorial.Rnw:413-420
+### code chunk number 32: tutorial.Rnw:460-467
 ###################################################
 trt<-letters[1:9]
 outdesign <-design.lattice(trt, r = 3, serie = 2, seed = 33, 
@@ -269,7 +283,7 @@ head(book7)
 
 
 ###################################################
-### code chunk number 31: tutorial.Rnw:425-430
+### code chunk number 33: tutorial.Rnw:472-477
 ###################################################
 book <- zigzag(outdesign)
 array(book$plots,c(3,3,3)) -> X
@@ -279,7 +293,7 @@ t(X[,,3])
 
 
 ###################################################
-### code chunk number 32: tutorial.Rnw:436-446
+### code chunk number 34: tutorial.Rnw:483-493
 ###################################################
 str(design.alpha)
 trt <- letters[1:15]
@@ -294,7 +308,7 @@ t(A[,,2])
 
 
 ###################################################
-### code chunk number 33: tutorial.Rnw:451-455
+### code chunk number 35: tutorial.Rnw:498-502
 ###################################################
 book <- zigzag(outdesign)
 A<-array(book[,1], c(3,5,2))
@@ -303,7 +317,7 @@ t(A[,,2])
 
 
 ###################################################
-### code chunk number 34: tutorial.Rnw:461-468
+### code chunk number 36: tutorial.Rnw:508-515
 ###################################################
 str(design.dau)
 rm(list=ls())
@@ -315,7 +329,7 @@ with(book9,by(trt, block,as.character))
 
 
 ###################################################
-### code chunk number 35: tutorial.Rnw:473-476
+### code chunk number 37: tutorial.Rnw:520-523
 ###################################################
 book <- zigzag(outdesign)
 with(book,by(plots, block, as.character))
@@ -323,13 +337,13 @@ head(book)
 
 
 ###################################################
-### code chunk number 36: tutorial.Rnw:484-485
+### code chunk number 38: tutorial.Rnw:531-532
 ###################################################
 str(design.split)
 
 
 ###################################################
-### code chunk number 37: tutorial.Rnw:490-499
+### code chunk number 39: tutorial.Rnw:537-546
 ###################################################
 trt1<-c("A","B","C","D")
 trt2<-c("a","b","c")
@@ -343,32 +357,32 @@ q <- c(q,paste(book10$trt2[3*(i-1)+1],book10$trt2[3*(i-1)+2], book10$trt2[3*(i-1
 
 
 ###################################################
-### code chunk number 38: tutorial.Rnw:504-505
+### code chunk number 40: tutorial.Rnw:551-552
 ###################################################
 print(t(matrix(p,c(4,3))))
 
 
 ###################################################
-### code chunk number 39: tutorial.Rnw:510-511
+### code chunk number 41: tutorial.Rnw:557-558
 ###################################################
 print(t(matrix(q,c(4,3))))
 
 
 ###################################################
-### code chunk number 40: tutorial.Rnw:516-518
+### code chunk number 42: tutorial.Rnw:563-565
 ###################################################
 book <- zigzag(outdesign)
 head(book,5)
 
 
 ###################################################
-### code chunk number 41: tutorial.Rnw:524-525
+### code chunk number 43: tutorial.Rnw:571-572
 ###################################################
 str(design.strip)
 
 
 ###################################################
-### code chunk number 42: tutorial.Rnw:530-542
+### code chunk number 44: tutorial.Rnw:577-589
 ###################################################
 trt1<-c("A","B","C","D")
 trt2<-c("a","b","c")
@@ -385,7 +399,7 @@ print(B3)
 
 
 ###################################################
-### code chunk number 43: tutorial.Rnw:547-553
+### code chunk number 45: tutorial.Rnw:594-600
 ###################################################
 book <- zigzag(outdesign)
 head(book)
@@ -396,19 +410,19 @@ t(X[,,3])
 
 
 ###################################################
-### code chunk number 44: tutorial.Rnw:559-560
+### code chunk number 46: tutorial.Rnw:606-607
 ###################################################
 str(design.ab)
 
 
 ###################################################
-### code chunk number 45: tutorial.Rnw:563-564
+### code chunk number 47: tutorial.Rnw:610-611
 ###################################################
 trt <- c (4,2,3) # three factors with  4,2 and 3 levels.
 
 
 ###################################################
-### code chunk number 46: tutorial.Rnw:568-572
+### code chunk number 48: tutorial.Rnw:615-619
 ###################################################
 trt<-c(3,2) # factorial 3x2
 outdesign <-design.ab(trt, r=3, serie=2)
@@ -417,14 +431,14 @@ head(book12) # print of the field book
 
 
 ###################################################
-### code chunk number 47: tutorial.Rnw:577-579
+### code chunk number 49: tutorial.Rnw:624-626
 ###################################################
 book <- zigzag(outdesign)
 head(book)
 
 
 ###################################################
-### code chunk number 48: tutorial.Rnw:584-589
+### code chunk number 50: tutorial.Rnw:631-636
 ###################################################
 trt<-c(2,2,2)
 crd<-design.ab(trt, r=5, serie=2,design="crd")
@@ -434,13 +448,13 @@ head(crd$book)
 
 
 ###################################################
-### code chunk number 49: tutorial.Rnw:595-596
+### code chunk number 51: tutorial.Rnw:642-643
 ###################################################
 str(design.mat)
 
 
 ###################################################
-### code chunk number 50: tutorial.Rnw:602-606
+### code chunk number 52: tutorial.Rnw:649-653
 ###################################################
 data(sweetpotato)
 X <- design.mat(sweetpotato,1)
@@ -449,7 +463,7 @@ print(X)
 
 
 ###################################################
-### code chunk number 51: tutorial.Rnw:609-619
+### code chunk number 53: tutorial.Rnw:656-666
 ###################################################
 X<- rbind(X,c(0,3,3,3,3))
 y<-sweetpotato[,2]
@@ -464,7 +478,7 @@ print(tau) #Efectos de tratamientos
 
 
 ###################################################
-### code chunk number 52: tutorial.Rnw:622-628
+### code chunk number 54: tutorial.Rnw:669-675
 ###################################################
 SCtot<-t(Y)%*%Y 
 SCb<-t(beta)%*%XX%*%beta
@@ -475,7 +489,7 @@ print(SS)
 
 
 ###################################################
-### code chunk number 53: tutorial.Rnw:631-640
+### code chunk number 55: tutorial.Rnw:678-687
 ###################################################
 trt<-tau
 t<-length(trt)
@@ -489,7 +503,7 @@ print(MS)
 
 
 ###################################################
-### code chunk number 54: tutorial.Rnw:651-655
+### code chunk number 56: tutorial.Rnw:698-702
 ###################################################
 data(sweetpotato)
 model<-aov(yield~virus, data=sweetpotato)
@@ -498,35 +512,35 @@ with(sweetpotato,mean(yield))
 
 
 ###################################################
-### code chunk number 55: tutorial.Rnw:660-662
+### code chunk number 57: tutorial.Rnw:707-709
 ###################################################
 df<-df.residual(model)
 MSerror<-deviance(model)/df
 
 
 ###################################################
-### code chunk number 56: tutorial.Rnw:669-671
+### code chunk number 58: tutorial.Rnw:716-718
 ###################################################
 # comparison <- LSD.test(yield,virus,df,MSerror)
 LSD.test(model, "virus",console=TRUE)
 
 
 ###################################################
-### code chunk number 57: tutorial.Rnw:676-678
+### code chunk number 59: tutorial.Rnw:723-725
 ###################################################
 # comparison <- LSD.test(yield, virus,df, MSerror, group=FALSE)
 outLSD <-LSD.test(model, "virus", group=FALSE,console=TRUE)
 
 
 ###################################################
-### code chunk number 58: tutorial.Rnw:685-687
+### code chunk number 60: tutorial.Rnw:732-734
 ###################################################
 options(digits=2)
 print(outLSD)
 
 
 ###################################################
-### code chunk number 59: tutorial.Rnw:693-698
+### code chunk number 61: tutorial.Rnw:740-745
 ###################################################
 LSD.test(model, "virus", group=FALSE, p.adj= "bon",console=TRUE)
 out<-LSD.test(model, "virus", group=TRUE, p.adj= "holm")
@@ -536,34 +550,34 @@ print(out$comparison)
 
 
 ###################################################
-### code chunk number 60: tutorial.Rnw:709-710
+### code chunk number 62: tutorial.Rnw:756-757
 ###################################################
 duncan.test(model, "virus",console=TRUE)
 
 
 ###################################################
-### code chunk number 61: tutorial.Rnw:717-719
+### code chunk number 63: tutorial.Rnw:764-766
 ###################################################
 # SNK.test(model, "virus", alpha=0.05,console=TRUE)
 SNK.test(model, "virus", group=FALSE,console=TRUE)
 
 
 ###################################################
-### code chunk number 62: tutorial.Rnw:726-728
+### code chunk number 64: tutorial.Rnw:773-775
 ###################################################
 # REGW.test(model, "virus", alpha=0.05,console=TRUE)
 REGW.test(model, "virus", group=FALSE,console=TRUE)
 
 
 ###################################################
-### code chunk number 63: tutorial.Rnw:735-737
+### code chunk number 65: tutorial.Rnw:782-784
 ###################################################
 outHSD<- HSD.test(model, "virus",console=TRUE)
 outHSD
 
 
 ###################################################
-### code chunk number 64: tutorial.Rnw:744-750
+### code chunk number 66: tutorial.Rnw:791-797
 ###################################################
 A<-sweetpotato[-c(4,5,7),]
 modelUnbalanced <- aov(yield ~ virus, data=A)
@@ -574,7 +588,7 @@ print(outUn$groups)
 
 
 ###################################################
-### code chunk number 65: tutorial.Rnw:757-761
+### code chunk number 67: tutorial.Rnw:804-808
 ###################################################
 outUn <-HSD.test(modelUnbalanced, "virus",group=FALSE)
 print(outUn$comparison[,1:2])
@@ -583,7 +597,7 @@ print(outUn$groups)
 
 
 ###################################################
-### code chunk number 66: tutorial.Rnw:768-771
+### code chunk number 68: tutorial.Rnw:815-818
 ###################################################
 # variance analysis:
 anova(model)
@@ -591,26 +605,26 @@ with(sweetpotato,waller.test(yield,virus,df,MSerror,Fc= 17.345, group=FALSE,cons
 
 
 ###################################################
-### code chunk number 67: tutorial.Rnw:775-776
+### code chunk number 69: tutorial.Rnw:822-823
 ###################################################
 outWaller <- waller.test(model, "virus", group=FALSE,console=FALSE)
 
 
 ###################################################
-### code chunk number 68: tutorial.Rnw:781-783
+### code chunk number 70: tutorial.Rnw:828-830
 ###################################################
 names(outWaller)
 print(outWaller$comparison)
 
 
 ###################################################
-### code chunk number 69: tutorial.Rnw:788-789
+### code chunk number 71: tutorial.Rnw:835-836
 ###################################################
 outWaller$statistics
 
 
 ###################################################
-### code chunk number 70: tutorial.Rnw:796-799
+### code chunk number 72: tutorial.Rnw:843-846
 ###################################################
 # analysis of variance: 
 scheffe.test(model,"virus", group=TRUE,console=TRUE,
@@ -618,20 +632,20 @@ main="Yield of sweetpotato\nDealt with different virus")
 
 
 ###################################################
-### code chunk number 71: tutorial.Rnw:805-806
+### code chunk number 73: tutorial.Rnw:852-853
 ###################################################
 outScheffe <- scheffe.test(model,"virus", group=FALSE, console=TRUE)
 
 
 ###################################################
-### code chunk number 72: tutorial.Rnw:813-815
+### code chunk number 74: tutorial.Rnw:860-862
 ###################################################
 # modelABC <-aov (y ~ A * B * C, data)
 # compare <-LSD.test (modelABC, c ("A", "B", "C"),console=TRUE)
 
 
 ###################################################
-### code chunk number 73: tutorial.Rnw:822-834
+### code chunk number 75: tutorial.Rnw:869-881
 ###################################################
 yield <-scan (text =
  "6 7 9 13 16 20 8 8 9
@@ -648,7 +662,7 @@ outAOV <-aov (yield ~ block + clone * nitrogen, data = A)
 
 
 ###################################################
-### code chunk number 74: tutorial.Rnw:837-840
+### code chunk number 76: tutorial.Rnw:884-887
 ###################################################
 anova (outAOV)
 outFactorial <-LSD.test (outAOV, c("clone", "nitrogen"), 
@@ -656,7 +670,7 @@ main = "Yield ~ block + nitrogen + clone + clone:nitrogen",console=TRUE)
 
 
 ###################################################
-### code chunk number 75: tutorial.Rnw:843-849 (eval = FALSE)
+### code chunk number 77: tutorial.Rnw:890-896 (eval = FALSE)
 ###################################################
 ## oldpar<-par(mar=c(3,3,2,0))
 ## pic1<-bar.err(outFactorial$means,variation="range",ylim=c(5,25), bar=FALSE,col=0,las=1)
@@ -667,7 +681,7 @@ main = "Yield ~ block + nitrogen + clone + clone:nitrogen",console=TRUE)
 
 
 ###################################################
-### code chunk number 76: tutorial.Rnw:856-865
+### code chunk number 78: tutorial.Rnw:903-912
 ###################################################
 # Example linear estimation and design of experiments. (Joshi)
 # Institute of Social Sciences Agra, India
@@ -681,7 +695,7 @@ BIB.test(block, variety, Y,console=TRUE)
 
 
 ###################################################
-### code chunk number 77: tutorial.Rnw:870-873
+### code chunk number 79: tutorial.Rnw:917-920
 ###################################################
 out <-BIB.test(block, trt=variety, Y, test="tukey", group=FALSE, console=TRUE)
 names(out)
@@ -689,7 +703,7 @@ rm(block,variety)
 
 
 ###################################################
-### code chunk number 78: tutorial.Rnw:886-891
+### code chunk number 80: tutorial.Rnw:933-938
 ###################################################
 # alpha design 
 Genotype<-paste("geno",1:30,sep="")
@@ -699,14 +713,14 @@ plan<-design.alpha(Genotype,k,r,seed=5)
 
 
 ###################################################
-### code chunk number 79: tutorial.Rnw:897-899
+### code chunk number 81: tutorial.Rnw:944-946
 ###################################################
 yield <-c(5,2,7,6,4,9,7,6,7,9,6,2,1,1,3,2,4,6,7,9,8,7,6,4,3,2,2,1,1, 
           2,1,1,2,4,5,6,7,8,6,5,4,3,1,1,2,5,4,2,7,6,6,5,6,4,5,7,6,5,5,4)
 
 
 ###################################################
-### code chunk number 80: tutorial.Rnw:903-907
+### code chunk number 82: tutorial.Rnw:950-954
 ###################################################
 data<-data.frame(plan$book,yield)
 # The analysis: 
@@ -715,7 +729,7 @@ modelPBIB <- with(data,PBIB.test(block, Genotype, replication, yield, k=3,
 
 
 ###################################################
-### code chunk number 81: tutorial.Rnw:942-948
+### code chunk number 83: tutorial.Rnw:989-995
 ###################################################
 trt<-c(1,8,5,5,2,9,2,7,3,6,4,9,4,6,9,8,7,6,1,5,8,3,2,7,3,7,2,1,3,4,6,4,9,5,8,1)
 yield<-c(48.76,10.83,12.54,11.07,22,47.43,27.67,30,13.78,37,42.37,39,14.46,30.69,42.01,
@@ -726,7 +740,7 @@ modelLattice<-PBIB.test(block,trt,sqr,yield,k=3,console=TRUE, method="VC")
 
 
 ###################################################
-### code chunk number 82: tutorial.Rnw:963-968
+### code chunk number 84: tutorial.Rnw:1010-1015
 ###################################################
 block<-c(rep("I",7),rep("II",6),rep("III",7))
 trt<-c("A","B","C","D","g","k","l","A","B","C","D","e","i","A","B", "C",
@@ -736,19 +750,19 @@ head(data.frame(block, trt, yield))
 
 
 ###################################################
-### code chunk number 83: tutorial.Rnw:973-974
+### code chunk number 85: tutorial.Rnw:1020-1021
 ###################################################
 by(trt,block,as.character)
 
 
 ###################################################
-### code chunk number 84: tutorial.Rnw:979-980
+### code chunk number 86: tutorial.Rnw:1026-1027
 ###################################################
 by(yield,block,as.character)
 
 
 ###################################################
-### code chunk number 85: tutorial.Rnw:985-988
+### code chunk number 87: tutorial.Rnw:1032-1035
 ###################################################
 modelDAU<- DAU.test(block,trt,yield,method="lsd",console=TRUE)
 options(digits = 2)
@@ -756,33 +770,33 @@ modelDAU$means
 
 
 ###################################################
-### code chunk number 86: tutorial.Rnw:991-993
+### code chunk number 88: tutorial.Rnw:1038-1040
 ###################################################
 modelDAU<- DAU.test(block,trt,yield,method="lsd",group=FALSE,console=FALSE)
 head(modelDAU$comparison,8)
 
 
 ###################################################
-### code chunk number 87: tutorial.Rnw:1015-1017
+### code chunk number 89: tutorial.Rnw:1062-1064
 ###################################################
 data(corn)
 str(corn)
 
 
 ###################################################
-### code chunk number 88: tutorial.Rnw:1024-1025
+### code chunk number 90: tutorial.Rnw:1071-1072
 ###################################################
 str(kruskal)
 
 
 ###################################################
-### code chunk number 89: tutorial.Rnw:1030-1031
+### code chunk number 91: tutorial.Rnw:1077-1078
 ###################################################
 outKruskal<-with(corn,kruskal(observation,method,group=TRUE, main="corn", console=TRUE))
 
 
 ###################################################
-### code chunk number 90: tutorial.Rnw:1040-1044
+### code chunk number 92: tutorial.Rnw:1087-1091
 ###################################################
 out<-with(corn,kruskal(observation,method,group=TRUE, main="corn", p.adj="holm"))
 print(out$group)
@@ -791,13 +805,13 @@ print(out$comparison)
 
 
 ###################################################
-### code chunk number 91: tutorial.Rnw:1050-1051
+### code chunk number 93: tutorial.Rnw:1097-1098
 ###################################################
 str(friedman)
 
 
 ###################################################
-### code chunk number 92: tutorial.Rnw:1056-1059
+### code chunk number 94: tutorial.Rnw:1103-1106
 ###################################################
 data(grass)
 out<-with(grass,friedman(judge,trt, evaluation,alpha=0.05, group=FALSE,
@@ -805,20 +819,20 @@ main="Data of the book of Conover",console=TRUE))
 
 
 ###################################################
-### code chunk number 93: tutorial.Rnw:1065-1066
+### code chunk number 95: tutorial.Rnw:1112-1113
 ###################################################
 str(waerden.test)
 
 
 ###################################################
-### code chunk number 94: tutorial.Rnw:1071-1073
+### code chunk number 96: tutorial.Rnw:1118-1120
 ###################################################
 data(sweetpotato)
 outWaerden<-with(sweetpotato,waerden.test(yield,virus,alpha=0.01,group=TRUE,console=TRUE))
 
 
 ###################################################
-### code chunk number 95: tutorial.Rnw:1077-1080
+### code chunk number 97: tutorial.Rnw:1124-1127
 ###################################################
 
 names(outWaerden)
@@ -826,25 +840,25 @@ names(outWaerden)
 
 
 ###################################################
-### code chunk number 96: tutorial.Rnw:1083-1084
+### code chunk number 98: tutorial.Rnw:1130-1131
 ###################################################
 out<-with(sweetpotato,waerden.test(yield,virus,group=FALSE,console=TRUE))
 
 
 ###################################################
-### code chunk number 97: tutorial.Rnw:1092-1093
+### code chunk number 99: tutorial.Rnw:1139-1140
 ###################################################
 str(Median.test)
 
 
 ###################################################
-### code chunk number 98: tutorial.Rnw:1096-1097
+### code chunk number 100: tutorial.Rnw:1143-1144
 ###################################################
 str(Median.test)
 
 
 ###################################################
-### code chunk number 99: tutorial.Rnw:1102-1107
+### code chunk number 101: tutorial.Rnw:1149-1154
 ###################################################
 data(sweetpotato)
 outMedian<-with(sweetpotato,Median.test(yield,virus,console=TRUE))
@@ -854,7 +868,7 @@ outMedian$medians
 
 
 ###################################################
-### code chunk number 100: f14
+### code chunk number 102: f14
 ###################################################
 oldpar<-par(mfrow=c(2,2),mar=c(3,3,1,1),cex=0.8)
 # Graphics
@@ -866,13 +880,13 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 101: tutorial.Rnw:1131-1132
+### code chunk number 103: tutorial.Rnw:1178-1179
 ###################################################
 str(durbin.test)
 
 
 ###################################################
-### code chunk number 102: tutorial.Rnw:1137-1147
+### code chunk number 104: tutorial.Rnw:1184-1194
 ###################################################
 days <-gl(7,3)
 chemical<-c("A","B","D","A","C","E","C","D","G","A","F","G", "B","C","F", 
@@ -887,7 +901,7 @@ out$statistics
 
 
 ###################################################
-### code chunk number 103: tutorial.Rnw:1160-1164
+### code chunk number 105: tutorial.Rnw:1207-1211
 ###################################################
 # model <-aov (yield ~ fertilizer, data = field) 
 # out <-LSD.test (model, "fertilizer", group = TRUE) 
@@ -896,7 +910,7 @@ str(bar.group)
 
 
 ###################################################
-### code chunk number 104: tutorial.Rnw:1172-1176
+### code chunk number 106: tutorial.Rnw:1219-1223
 ###################################################
 # model <-aov (yield ~ fertilizer, data = field) 
 # out <-LSD.test (model, "fertilizer", group = TRUE) 
@@ -905,7 +919,7 @@ str(bar.err)
 
 
 ###################################################
-### code chunk number 105: f4
+### code chunk number 107: f4
 ###################################################
 oldpar<-par(mfrow=c(2,2),mar=c(3,3,2,1),cex=0.7)
 c1<-colors()[480]; c2=colors()[65] 
@@ -917,7 +931,7 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 106: tutorial.Rnw:1204-1219 (eval = FALSE)
+### code chunk number 108: tutorial.Rnw:1251-1266 (eval = FALSE)
 ###################################################
 ## oldpar<-par(mfrow=c(2,2),cex=0.7,mar=c(3.5,1.5,3,1))
 ## C1<-bar.err(modelPBIB$means[1:7, ], ylim=c(0,9), col=0, main="C1", 
@@ -937,7 +951,7 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 107: f13
+### code chunk number 109: f13
 ###################################################
 # model : yield ~ virus
 # Important group=TRUE
@@ -949,7 +963,7 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 108: f5
+### code chunk number 110: f5
 ###################################################
 # function (x, main = NULL, color1 = "red", color2 = "blue", 
 #    color3 = "black", cex.axis = 0.8, las = 1, pch = 20, 
@@ -962,7 +976,7 @@ diffograph(x,cex.axis=0.9,xlab="Yield",ylab="Yield",cex=0.9)
 
 
 ###################################################
-### code chunk number 109: tutorial.Rnw:1272-1276
+### code chunk number 111: tutorial.Rnw:1319-1323
 ###################################################
 options(digit=2)
 f <- system.file("external/dataStb.csv", package="agricolae")
@@ -971,7 +985,7 @@ stability.par(dataStb, rep=4, MSerror=1.8, alpha=0.1, main="Genotype",console=TR
 
 
 ###################################################
-### code chunk number 110: tutorial.Rnw:1283-1286
+### code chunk number 112: tutorial.Rnw:1330-1333
 ###################################################
 output <- stability.par(dataStb, rep=4, MSerror=2)
 names(output)
@@ -979,7 +993,7 @@ print(output$stability)
 
 
 ###################################################
-### code chunk number 111: tutorial.Rnw:1291-1295
+### code chunk number 113: tutorial.Rnw:1338-1342
 ###################################################
 data5<-dataStb[,1:5]
 altitude<-c(1200, 1300, 800, 1600, 2400)
@@ -988,7 +1002,7 @@ file.cov=altitude)
 
 
 ###################################################
-### code chunk number 112: tutorial.Rnw:1302-1306
+### code chunk number 114: tutorial.Rnw:1349-1353
 ###################################################
 data <- data.frame(name=row.names(dataStb), dataStb)
 output<-stability.nonpar(data, "YIELD", ranking=TRUE)
@@ -997,19 +1011,19 @@ output$statistics
 
 
 ###################################################
-### code chunk number 113: tutorial.Rnw:1323-1324
+### code chunk number 115: tutorial.Rnw:1370-1371
 ###################################################
   str(AMMI)
 
 
 ###################################################
-### code chunk number 114: tutorial.Rnw:1327-1328
+### code chunk number 116: tutorial.Rnw:1374-1375
 ###################################################
   str(plot.AMMI)
 
 
 ###################################################
-### code chunk number 115: tutorial.Rnw:1331-1339
+### code chunk number 117: tutorial.Rnw:1378-1386
 ###################################################
 data(plrv)
 model<-with(plrv,AMMI(Locality, Genotype, Rep, Yield, console=FALSE))
@@ -1022,7 +1036,7 @@ pc123<-sum(pc[1:3])
 
 
 ###################################################
-### code chunk number 116: f6
+### code chunk number 118: f6
 ###################################################
 oldpar<-par(cex=0.4,mar=c(4,4,1,2))
 plot(model,las=1,xlim=c(-5,6))
@@ -1030,7 +1044,7 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 117: tutorial.Rnw:1357-1364
+### code chunk number 119: tutorial.Rnw:1404-1411
 ###################################################
 data(plrv)
 model<- with(plrv,AMMI(Locality, Genotype, Rep, Yield, console=FALSE))
@@ -1042,7 +1056,7 @@ print(index[order(index[,4]),])
 
 
 ###################################################
-### code chunk number 118: f7
+### code chunk number 120: f7
 ###################################################
 oldpar<-par(cex=0.6,mar=c(3,3,2,1))
 data(pamCIP)
@@ -1052,7 +1066,7 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 119: f8
+### code chunk number 121: f8
 ###################################################
 oldpar<-par(cex=0.6,mar=c(3,3,1.5,1))
 out1<- hcut(output,h=0.4,group=8,type="t",edgePar = list(lty=1:2, col=colors()[c(42,84)]),
@@ -1061,13 +1075,13 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 120: tutorial.Rnw:1402-1403
+### code chunk number 122: tutorial.Rnw:1449-1450
 ###################################################
 names(output)
 
 
 ###################################################
-### code chunk number 121: tutorial.Rnw:1409-1412
+### code chunk number 123: tutorial.Rnw:1456-1459
 ###################################################
 dend <- as.dendrogram(output$dendrogram)
 data <- output$table.dend
@@ -1075,7 +1089,7 @@ head(output$table.dend)
 
 
 ###################################################
-### code chunk number 122: tutorial.Rnw:1414-1418 (eval = FALSE)
+### code chunk number 124: tutorial.Rnw:1461-1465 (eval = FALSE)
 ###################################################
 ## oldpar<-par(mar=c(3,3,1,1),cex=0.6)
 ## plot(dend,type="r",edgePar = list(lty=1:2, col=colors()[c(42,84)]) ,las=1)
@@ -1084,7 +1098,7 @@ head(output$table.dend)
 
 
 ###################################################
-### code chunk number 123: tutorial.Rnw:1425-1429
+### code chunk number 125: tutorial.Rnw:1472-1476
 ###################################################
 data(soil)
 # set.seed(9473)
@@ -1093,7 +1107,7 @@ h<-graph.freq(simulated,nclass=7,plot=FALSE)
 
 
 ###################################################
-### code chunk number 124: f9
+### code chunk number 126: f9
 ###################################################
 oldpar<-par(mar=c(2,0,2,1),cex=0.6)
 plot(density(soil$pH),axes=FALSE,main="pH density of the soil\ncon Ralstonia",xlab="",lwd=4)
@@ -1104,25 +1118,25 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 125: tutorial.Rnw:1445-1446
+### code chunk number 127: tutorial.Rnw:1492-1493
 ###################################################
 round(table.freq(h),2)
 
 
 ###################################################
-### code chunk number 126: tutorial.Rnw:1449-1450
+### code chunk number 128: tutorial.Rnw:1496-1497
 ###################################################
 summary(soil$pH)
 
 
 ###################################################
-### code chunk number 127: tutorial.Rnw:1453-1454
+### code chunk number 129: tutorial.Rnw:1500-1501
 ###################################################
 summary(simulated)
 
 
 ###################################################
-### code chunk number 128: tutorial.Rnw:1460-1467
+### code chunk number 130: tutorial.Rnw:1507-1514
 ###################################################
 data(potato)
 potato[,1]<-as.factor(potato[,1])
@@ -1134,19 +1148,19 @@ print(Xsol,na.print = "")
 
 
 ###################################################
-### code chunk number 129: tutorial.Rnw:1476-1477
+### code chunk number 131: tutorial.Rnw:1523-1524
 ###################################################
 simModel <- simulation.model(model, potato, k=100,console=TRUE)
 
 
 ###################################################
-### code chunk number 130: tutorial.Rnw:1479-1480
+### code chunk number 132: tutorial.Rnw:1526-1527
 ###################################################
 ab<-simModel$simulation[3,3]
 
 
 ###################################################
-### code chunk number 131: tutorial.Rnw:1487-1493
+### code chunk number 133: tutorial.Rnw:1534-1540
 ###################################################
 corr.x<- matrix(c(1,0.5,0.5,1),c(2,2))
 corr.y<- rbind(0.6,0.7)
@@ -1157,13 +1171,13 @@ output<-path.analysis(corr.x,corr.y)
 
 
 ###################################################
-### code chunk number 132: tutorial.Rnw:1496-1497
+### code chunk number 134: tutorial.Rnw:1543-1544
 ###################################################
 output
 
 
 ###################################################
-### code chunk number 133: tutorial.Rnw:1532-1540
+### code chunk number 135: tutorial.Rnw:1579-1587
 ###################################################
 rm(list=ls())
 options(digits = 2)
@@ -1176,7 +1190,7 @@ options(digits = 7)
 
 
 ###################################################
-### code chunk number 134: f10
+### code chunk number 136: f10
 ###################################################
 oldpar<-par(mar=c(3,3,4,1),cex=0.7)
 data(rice)
@@ -1186,14 +1200,14 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 135: tutorial.Rnw:1560-1562
+### code chunk number 137: tutorial.Rnw:1607-1609
 ###################################################
 uniformity <- data.frame(table$uniformity)
 head(uniformity)
 
 
 ###################################################
-### code chunk number 136: tutorial.Rnw:1571-1574
+### code chunk number 138: tutorial.Rnw:1618-1621
 ###################################################
 data(paracsho)
 species <- paracsho[79:87,4:6]
@@ -1201,13 +1215,13 @@ species
 
 
 ###################################################
-### code chunk number 137: tutorial.Rnw:1579-1580
+### code chunk number 139: tutorial.Rnw:1626-1627
 ###################################################
 output <- index.bio(species[,3],method="Shannon",level=95,nboot=200)
 
 
 ###################################################
-### code chunk number 138: tutorial.Rnw:1588-1591
+### code chunk number 140: tutorial.Rnw:1635-1638
 ###################################################
 data(soil)
 correlation(soil[,2:4],method="pearson")
@@ -1215,14 +1229,14 @@ with(soil,correlation(pH,soil[,3:4],method="pearson"))
 
 
 ###################################################
-### code chunk number 139: tutorial.Rnw:1602-1604
+### code chunk number 141: tutorial.Rnw:1649-1651
 ###################################################
 data(RioChillon)
 with(RioChillon$babies,tapply.stat(yield,farmer,function(x) max(x)-min(x)))
 
 
 ###################################################
-### code chunk number 140: tutorial.Rnw:1623-1626
+### code chunk number 142: tutorial.Rnw:1670-1673
 ###################################################
 data(sweetpotato)
 model <- model<-aov(yield ~ virus, data=sweetpotato)
@@ -1230,25 +1244,25 @@ cv.model(model)
 
 
 ###################################################
-### code chunk number 141: tutorial.Rnw:1634-1635
+### code chunk number 143: tutorial.Rnw:1681-1682
 ###################################################
 x<-c(3,4,5,2,3,4,5,6,4,NA,7)
 
 
 ###################################################
-### code chunk number 142: tutorial.Rnw:1640-1641
+### code chunk number 144: tutorial.Rnw:1687-1688
 ###################################################
 skewness(x)
 
 
 ###################################################
-### code chunk number 143: tutorial.Rnw:1646-1647
+### code chunk number 145: tutorial.Rnw:1693-1694
 ###################################################
 kurtosis(x)
 
 
 ###################################################
-### code chunk number 144: tutorial.Rnw:1654-1663
+### code chunk number 146: tutorial.Rnw:1701-1710
 ###################################################
 q<-5
 f<-15
@@ -1262,7 +1276,7 @@ for(i in 1:n) y[i,3]<-waller(K[i],q,f,Fc=8)
 
 
 ###################################################
-### code chunk number 145: tutorial.Rnw:1669-1677 (eval = FALSE)
+### code chunk number 147: tutorial.Rnw:1716-1724 (eval = FALSE)
 ###################################################
 ## oldpar<-par(mar=c(3,3,4,1),cex=0.7)
 ## plot(K,y[,1],type="l",col="blue",ylab="waller",bty="l")
@@ -1275,7 +1289,7 @@ for(i in 1:n) y[i,3]<-waller(K[i],q,f,Fc=8)
 
 
 ###################################################
-### code chunk number 146: tutorial.Rnw:1682-1698
+### code chunk number 148: tutorial.Rnw:1729-1745
 ###################################################
 K<-100
 Fc<-1.2
@@ -1296,7 +1310,7 @@ print(W.D)
 
 
 ###################################################
-### code chunk number 147: tutorial.Rnw:1705-1710
+### code chunk number 149: tutorial.Rnw:1752-1757
 ###################################################
 days<-c(7,14,21,28,35,42)
 evaluation<-data.frame(E1=10,E2=40,E3=50,E4=70,E5=80,E6=90)
@@ -1306,14 +1320,14 @@ relative1 <-round(audpc(evaluation,days,"relative"),2)
 
 
 ###################################################
-### code chunk number 148: tutorial.Rnw:1717-1719
+### code chunk number 150: tutorial.Rnw:1764-1766
 ###################################################
 absolute2 <-audps(evaluation,days)
 relative2 <-round(audps(evaluation,days,"relative"),2)
 
 
 ###################################################
-### code chunk number 149: f11
+### code chunk number 151: f11
 ###################################################
 oldpar<-par(mfrow=c(1,2),mar=c(3,3,1,1),cex=0.7)
 plot(days, evaluation,type="h",ylim=c(0,100),axes=FALSE,col= colors()[42],xlab="Days", ylab="Evaluation")
@@ -1337,7 +1351,7 @@ text(13,70,substitute(paste("Audps Rel.=",A2),list(A2=relative2)))
 
 
 ###################################################
-### code chunk number 150: tutorial.Rnw:1759-1765
+### code chunk number 152: tutorial.Rnw:1806-1812
 ###################################################
 data(potato)
 potato[,1]<-as.factor(potato[,1])
@@ -1348,7 +1362,7 @@ analysis<-with(potato,nonadditivity(cutting, date, variety, df, MSerror))
 
 
 ###################################################
-### code chunk number 151: tutorial.Rnw:1774-1801
+### code chunk number 153: tutorial.Rnw:1821-1848
 ###################################################
 options(digits=2)
 f <- system.file("external/weather.csv", package="agricolae")
@@ -1380,7 +1394,7 @@ main<-"Cultivar: NICOLA"
 
 
 ###################################################
-### code chunk number 152: f12
+### code chunk number 154: f12
 ###################################################
 oldpar<-par(mar=c(3,3,4,1),cex=0.7)
 #--------------------------
@@ -1391,7 +1405,7 @@ par(oldpar)
 
 
 ###################################################
-### code chunk number 153: tutorial.Rnw:1821-1824
+### code chunk number 155: tutorial.Rnw:1868-1871
 ###################################################
 head(model$Gfile)
 str(model$Ofile)
@@ -1399,7 +1413,7 @@ head(model$Ofile[,1:7])
 
 
 ###################################################
-### code chunk number 154: tutorial.Rnw:1828-1834
+### code chunk number 156: tutorial.Rnw:1875-1881
 ###################################################
 x<- model$Ofile$nday
 y<- model$Ofile$SimSeverity
@@ -1410,7 +1424,7 @@ Max<-model$Gfile$MaxObs
 
 
 ###################################################
-### code chunk number 155: tutorial.Rnw:1837-1845 (eval = FALSE)
+### code chunk number 157: tutorial.Rnw:1884-1892 (eval = FALSE)
 ###################################################
 ## oldpar<-par(mar=c(3,2.5,1,1),cex=0.7)
 ## plot(x,y,type="l",xlim=c(65,95),lwd=1.5,xlab="Time (days after emergence)",

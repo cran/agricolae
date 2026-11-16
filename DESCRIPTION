@@ -1,15 +1,19 @@
 Package: agricolae
 Type: Package
 Title: Statistical Procedures for Agricultural Research
-Version: 1.3-7
-Date: 2023-10-22
-Author: Felipe de Mendiburu
+Version: 1.3-8
+Date: 2026-11-14
+Authors@R: person(given = "Felipe",
+                    family = "de Mendiburu",
+                    role = c("aut", "cre"),
+                    email = "fmendiburu@lamolina.edu.pe")
 Maintainer: Felipe de Mendiburu <fmendiburu@lamolina.edu.pe>
-Imports: MASS, nlme, cluster, AlgDesign, graphics
+Imports: MASS, nlme, cluster, graphics
 Description: Original idea was presented in the thesis "A statistical analysis tool for agricultural research" to obtain the degree of Master on science, National Engineering University (UNI), Lima-Peru. Some experimental data for the examples come from the CIP and others research. Agricolae offers extensive functionality on experimental design especially for agricultural and plant breeding experiments, which can also be useful for other purposes. It supports planning of lattice, Alpha, Cyclic, Complete Block, Latin Square, Graeco-Latin Squares, augmented block, factorial, split and strip plot designs. There are also various analysis facilities for experimental data, e.g. treatment comparison procedures and several non-parametric tests comparison, biodiversity indexes and consensus cluster.
 License: GPL
 NeedsCompilation: no
-Packaged: 2023-10-22 20:25:25 UTC; felipe
+Packaged: 2026-11-16 14:14:45 UTC; felipe
+Author: Felipe de Mendiburu [aut, cre]
 Depends: R (>= 2.10)
 Repository: CRAN
-Date/Publication: 2023-10-22 21:00:02 UTC
+Date/Publication: 2026-11-16 16:20:02 UTC

@@ -40,7 +40,7 @@ The following document was developed to facilitate the use of agricolae package 
 The package \textbf{agricolae} offers a broad functionality in the design of experiments, especially for experiments in agriculture and improvements of plants, which can also be used for other purposes. It contains the following designs: lattice, alpha, cyclic, balanced incomplete block designs, complete randomized blocks, Latin, Graeco-Latin, augmented block designs, split plot and strip plot. It also has several procedures of experimental data analysis, such as the comparisons of treatments of Waller-Duncan, Bonferroni, Duncan, Student-Newman-Keuls, Scheffe, Ryan, Einot and Gabriel and Welsch multiple range test or the classic LSD and Tukey; and non-parametric comparisons, such as Kruskal-Wallis, Friedman, Durbin, Median and Waerden, stability analysis, and other procedures applied in genetics, as well as procedures in biodiversity and descriptive statistics, \citet{Mend:2009}
 
 \subsection{Installation}
-The main program of \textbf{R} should be already installed in the platform of your computer \emph{(Windows, Linux or MAC)}. If it is not installed yet, you can download it from the R project \url{http://www.R-project.org} of a repository CRAN, \citet{Rcore:2020}.
+The main program of \textbf{R} should be already installed in the platform of your computer \emph{(Windows, Linux or MAC)}. If it is not installed yet, you can download it from the R project \url{https://www.R-project.org} of a repository CRAN, \citet{Rcore:2020}.
 
 \vspace{2mm}
 \texttt{> install.packages("agricolae")}
@@ -65,7 +65,6 @@ For a complete functionality, \textbf{agricolae} requires other packages
 \textbf{MASS:}  for the generalized inverse used in the function \emph{PBIB.test}\\
 \textbf{nlme:}  for the methods REML and LM in \emph{PBIB.test}\\
 \textbf{Cluster:}  for the use of the function \emph{consensus}\\
-\textbf{algDesign:}  for the balanced incomplete block design\emph{design.bib}
 
 \subsection{Use in \textbf{R} }
 
@@ -167,6 +166,7 @@ print(summary(h1),row.names=FALSE)
 \subsection {Histogram manipulation functions}
 
 You can extract information from a histogram such as class intervals \emph{inter.freq}, attract new intervals with the \emph{sturges.freq} function or to join classes with \emph{join.freq} function. It is also possible to reproduce the graph with the same creator \emph{graph.freq} or function \emph{plot} and overlay normal function with \emph{normal.freq} be it a histogram in absolute scale, relative or density . The following examples illustrates these properties.
+
 <<>>=
 sturges.freq(weight)
 inter.freq(h1)
@@ -186,6 +186,7 @@ normal.freq(h3,frequency=2,col=colors()[90])
 ogive.freq(h3,col=colors()[84],xlab="weight")
 par(oldpar)
 @
+
 \caption{Join frequency and relative frequency with normal and Ogive.\label{fig:f2}}
 \end{center}
 \end{figure}
@@ -229,7 +230,7 @@ The package \textbf{agricolae}  presents special functions for the creation of t
 
 For this generation, certain parameters are required, as for example the name of each treatment, the number of repetitions, and others, according to the design,  \citet{CochCox:1992}; \citet{kueh:2000}; \citet{LeClLeonErwiWarrAndre:1962}; \citet{Mont:2002}. There are other parameters of random generation, as the seed to reproduce the same random generation or the generation method (See the reference manual of \textbf{agricolae}).
 
-\url{http://cran.at.r-project.org/web/packages/agricolae/agricolae.pdf}
+\url{https://CRAN.R-project.org/package=agricolae/agricolae.pdf}
 
 \textbf{Important parameters in the generation of design:}
 
@@ -350,20 +351,32 @@ print(matrix(as.numeric(book[,1]),byrow = TRUE, ncol = r))
 
 \subsection{Balanced Incomplete Block Designs}
 
+Randomized balanced incomplete block designs are an important tool in agricultural experimentation, 
+especially when experimental conditions prevent the inclusion of all treatments within each block. 
+Balance can be "exact" or "approximate"; the requirement for exact balance can significantly 
+increase the number of blocks and experimental units needed. The randomization option ("Random") 
+employs Rs number-generation methods, with the seed set using the set.seed(seed, kinds) function.
+
 Creates Randomized Balanced Incomplete Block Design. "Random" uses the methods of number generation in R. The seed is by set.seed(seed, kinds).
+
 They require the names of the treatments and the size of the block and its parameters are:
 
 <<>>=
 str(design.bib)
+@
+
+\textbf{Example 1}
+
+<<>>=
 trt <- c("A", "B", "C", "D", "E" )
 k <- 4
 outdesign <- design.bib(trt,k, seed=543, serie=2)
 book5 <- outdesign$book
-outdesign$statistics
-outdesign$parameters
+stat <- outdesign$statistics
+parameters <- outdesign$parameters
 @
 
-According to the produced information, they are five blocks of size 4, being the matrix: 
+According to the produced information, they are five blocks of size 4, being the matrix:
 
 <<>>=
 outdesign$sketch
@@ -376,6 +389,40 @@ It can be observed that the treatments have four repetitions. The parameter lamb
 book <- zigzag(outdesign)
 matrix(book[,1],byrow = TRUE, ncol = 4)
 @
+
+\textbf{Example 2}
+
+<<>>=
+trt<-1:10
+k<-5
+plan <- design.bib(trt,k, r.max=10, balance="exact",seed=1544377741)
+plan$sketch
+@
+
+They are 18 blocks of size 5 and the design is Exact.
+
+
+\textbf{Example 3}
+
+Searching for a random seed for a design with an exact balance parameter, for a suggested maximum number of repetitions within a range of cycles.
+
+\begin{verbatim}
+trt<- 1:10
+k<-5
+r.max  = 10
+cycles = 20
+i<-0
+mtc <- T
+while( mtc & i< cycles)
+{
+  i <-i+1
+  X<-design.bib(trt,k)
+  s<-X$parameters$seed
+  if(max(X$replication) < r.max) mtc<-F
+}
+print(s)
+X<-design.bib(trt, k, seed=s)
+\end{verbatim}
 
 \subsection{Cyclic designs}
 
@@ -1927,7 +1974,7 @@ Purchase, J. L. (1997).
 R Core Team (2020).
 \newblock \emph {A language and environment for statistical computing.}
 \newblock \emph {R Foundation for Statistical Computing}
-\newblock Vienna, Austria. \url{http://www.R-project.org}
+\newblock Vienna, Austria. \url{https://www.R-project.org}
 \bibitem[\protect\citeauthoryear{Sabaghnia and Sabaghpour and Dehghani}{Sabaghnia and Sabaghpour and Dehghani}{2008}]{SabaDehg:2008} 
 Sabaghnia N. and S.H.Sabaghpour and H. Dehghani (2008).
 \newblock \emph {The use of an AMMI model and its parameters to analyse yield stability in multienvironment trials}

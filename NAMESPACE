@@ -6,11 +6,10 @@ S3method(plot,group)
 import(cluster)
 import(MASS)
 import(nlme)
-import(AlgDesign)
 import(utils)
 importFrom("graphics", "layout", "abline", "arrows", "axis", "barplot", "legend",
      "lines", "plot", "points", "rect", "segments", "text")
-     importFrom("stats", "AIC", "BIC", "anova", "aov", "as.dendrogram",
+     importFrom("stats", "AIC", "BIC", "anova", "aov", "as.dendrogram", "setNames",
      "as.dist", "as.formula", "chisq.test", "coef", "cutree",
      "density", "deviance", "df.residual", "dist", "dt",
      "formula", "hclust", "integrate", "lm", "median", "na.omit",
